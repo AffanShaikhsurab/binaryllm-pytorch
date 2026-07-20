@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "binary-llm-pytorch"
+version = "0.1.0"
+description = "Experimental PyTorch framework for auditable dense-to-binary language-model research"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+authors = [{ name = "BinaryLLM PyTorch contributors" }]
+keywords = ["binary neural networks", "language models", "pytorch", "quantization"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "PyYAML==6.0.3",
+  "torch>=2.7.1,<3",
+]
+
+[project.optional-dependencies]
+huggingface = [
+  "huggingface-hub==0.36.0",
+  "safetensors==0.8.0",
+  "tokenizers==0.22.2",
+  "transformers==4.57.3",
+]
+dev = [
+  "build==1.3.0",
+  "pytest==9.0.2",
+  "ruff==0.14.11",
+]
+
+[project.urls]
+Homepage = "https://github.com/AffanShaikhsurab/binaryllm-pytorch"
+Documentation = "https://github.com/AffanShaikhsurab/binaryllm-pytorch/tree/main/docs"
+Issues = "https://github.com/AffanShaikhsurab/binaryllm-pytorch/issues"
+
+[project.scripts]
+binaryllm = "binary_llm.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/binary_llm"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = ["B007", "B905", "E501"]
+
+[tool.ruff.format]
+quote-style = "double"

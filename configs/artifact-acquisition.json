@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "artifacts": [
+    {
+      "artifact_id": "pythia-70m-deduped-555800e6",
+      "role": "dense_source_model",
+      "expected_bytes": 520000000,
+      "output": "/opt/ml/binaryllm-models/pythia-70m-deduped",
+      "source": {
+        "type": "huggingface",
+        "model_id": "EleutherAI/pythia-70m-deduped",
+        "revision": "555800e6c6c96e69f059cd7666c16224a60dd0b1",
+        "allow_patterns": [
+          "*.json",
+          "*.safetensors",
+          "tokenizer*",
+          "vocab.json",
+          "merges.txt"
+        ]
+      },
+      "parents": []
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, cite the software release and the original BinaryLLM paper separately."
+title: "binaryllm-pytorch"
+type: software
+version: 0.1.0
+date-released: 2026-07-20
+license: MIT
+authors:
+  - name: "BinaryLLM PyTorch contributors"
+repository-code: "https://github.com/AffanShaikhsurab/binaryllm-pytorch"
+url: "https://github.com/AffanShaikhsurab/binaryllm-pytorch"
+preferred-citation:
+  type: article
+  title: "BinaryLLM: Breaking the Size Barrier of Language Models with One-Bit Quantization"
+  year: 2024
+  url: "https://arxiv.org/abs/2402.04907"

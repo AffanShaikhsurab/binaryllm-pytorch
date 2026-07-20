@@ -1,0 +1,18 @@
+BinaryLLM PyTorch
+Copyright (c) 2026 BinaryLLM PyTorch contributors
+
+This repository contains independently maintained research software informed by:
+
+BinaryLLM: Breaking the Size Barrier of Language Models with One-Bit Quantization
+arXiv: https://arxiv.org/abs/2402.04907
+
+The paper and associated model/data artifacts are not included in this repository
+and remain subject to their respective copyright and license terms.
+
+Model integrations reference:
+- EleutherAI/pythia-70m-deduped
+- HuggingFaceTB/SmolLM-135M
+
+Downloading a model does not transfer its license to this software. Review the
+model card, repository license, dataset provenance, and acceptable-use terms for
+the exact pinned revision before use.

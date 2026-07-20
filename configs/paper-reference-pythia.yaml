@@ -1,0 +1,24 @@
+schema_version: 1
+experiment_id: pythia-70m-paper-reference-v1
+classification: paper_reference
+output_directory: /opt/ml/binaryllm-output/pythia-paper-reference
+model:
+  id: EleutherAI/pythia-70m-deduped
+  revision: 555800e6c6c96e69f059cd7666c16224a60dd0b1
+budget:
+  max_tokens: 2000000
+  max_optimizer_steps: 500
+  max_wall_seconds: 14400
+sagemaker:
+  instance_type: ml.g5.2xlarge
+safety:
+  environment_smoke_check_required: true
+operator:
+  binary_scope: attention_and_ffn_weights
+  excluded: [token_embeddings, language_model_head, normalization, biases]
+  excluded_storage: grouped_symmetric_q4
+  phase_count: 20
+  phase_index_convention: "0..19"
+  progression: "1.3 * exp(0.22 * c) - 1.3"
+  analytical_scale_gradient: detached
+  analytical_scale_gradient_ambiguity: framework_selected_detached

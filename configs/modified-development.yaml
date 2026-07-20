@@ -1,0 +1,24 @@
+schema_version: 1
+experiment_id: pythia-70m-modified-development-v1
+classification: modified_development
+output_directory: /opt/ml/binaryllm-output/pythia-development
+model:
+  id: EleutherAI/pythia-70m-deduped
+  revision: 555800e6c6c96e69f059cd7666c16224a60dd0b1
+budget:
+  max_tokens: 8192
+  max_optimizer_steps: 20
+  max_wall_seconds: 1800
+sagemaker:
+  instance_type: ml.g5.xlarge
+safety:
+  environment_smoke_check_required: true
+operator:
+  binary_scope: attention_and_ffn_weights
+  excluded: [token_embeddings, language_model_head, normalization, biases]
+  excluded_storage: grouped_symmetric_q4
+  phase_count: 4
+  phase_index_convention: "0..3"
+  progression: endpoint_matched_development_schedule
+  analytical_scale_gradient: detached
+  analytical_scale_gradient_ambiguity: framework_selected_detached
