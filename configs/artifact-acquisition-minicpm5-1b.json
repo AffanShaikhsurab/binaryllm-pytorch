@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "artifacts": [
+    {
+      "artifact_id": "minicpm5-1b-4e9de7a0",
+      "role": "dense_source_model",
+      "expected_bytes": 2161552286,
+      "output": "binaryllm-store/models/minicpm5-1b",
+      "source": {
+        "type": "huggingface",
+        "model_id": "openbmb/MiniCPM5-1B",
+        "revision": "4e9de7a0778dc1c362e983e6858f0e77542cbdca",
+        "allow_patterns": [
+          "*.json",
+          "*.safetensors",
+          "tokenizer*",
+          "special_tokens_map.json",
+          "*.jinja"
+        ]
+      },
+      "parents": []
+    }
+  ]
+}

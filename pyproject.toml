@@ -44,7 +44,7 @@ Issues = "https://github.com/AffanShaikhsurab/binaryllm-pytorch/issues"
 binaryllm = "binary_llm.cli:main"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/binary_llm"]
+packages = ["src/binary_llm", "src/blm_ext"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
