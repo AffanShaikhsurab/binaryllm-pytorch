@@ -157,3 +157,40 @@ claiming paper-grade retention.
 - Which budget/path (A dev vs B paper-grade)? This sets data download size + cost.
 - If Path B: approve a bigger instance (which one) and the spend.
 - Confirm we may spend the multi-hour/multi-day wall-clock on this A10G for Path A.
+
+---
+
+## 7. Hardware migration — leaving this AWS VM (decided 2026-07-21)
+
+The owner has decided we will **not** run the real training on this AWS
+SageMaker box. AWS (this space) only gives us a single A10G, which Section 4
+shows is far too small for a paper-grade (~20B token) run. The plan:
+
+- **Move training to an external cloud** (e.g. Google Cloud or another provider)
+  with **H100 / A100-class or multi-GPU** capacity. This VM and its local disk
+  are treated as disposable from now on.
+- **GitHub `main` is the single source of truth.** This is exactly why the whole
+  `blm_ext` pipeline + these research notes were consolidated into the repo and
+  pushed (commit `feat: consolidate blm_ext pipeline + research notes`). On the
+  new machine we simply:
+  ```bash
+  git clone https://github.com/AffanShaikhsurab/binaryllm-pytorch.git
+  cd binaryllm-pytorch
+  python3.12 -m venv .venv && source .venv/bin/activate
+  pip install -e ".[huggingface,dev]"
+  export BLM_STORE=/path/on/new/box/binaryllm-store   # portable artifact store
+  ```
+  and continue: re-acquire MiniCPM5-1B, regenerate the dense baseline, download a
+  budget-sized set of Ultra-FineWeb parts to `$BLM_STORE/data`, wire
+  `build_streaming_sources` into the orchestrator, and launch.
+- **Portability is already in place:** all artifact paths resolve from
+  `BLM_STORE` (default `~/binaryllm-store`) via `src/blm_ext/paths.py`, so no
+  code change is needed to move machines — only the env var / data download.
+- **On a multi-GPU box**, add PyTorch DDP / `torchrun` around the Stage-2 loop
+  (the current trainer is single-process); on a single strong GPU (H100) the
+  existing loop runs as-is with a larger microbatch and lighter checkpointing.
+
+### Anything produced on THIS box is ephemeral
+Do not leave important artifacts only on this VM. Model snapshot, dense baseline,
+and any run outputs here can be lost. Commit code/notes to GitHub; keep large
+artifacts on the new provider's persistent storage.
